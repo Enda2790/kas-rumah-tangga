@@ -189,7 +189,7 @@ canvas{display:block}
 .btn:active{transform:scale(.97)}.btn:disabled{opacity:.6}
 .btn.ghost{background:var(--card2);color:var(--text);box-shadow:none;border:1px solid var(--border)}
 .btn.danger{background:none;color:var(--red);box-shadow:none;border:1px solid rgba(251,113,133,.45);margin-top:10px}
-.scanbtn{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:18px;cursor:pointer;text-align:left;border:1.5px dashed var(--cyan);background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(168,85,247,.1));transition:all .2s}
+.scanbtn{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border-radius:18px;cursor:pointer;text-align:left;border:1.5px dashed var(--cyan);background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(168,85,247,.1));transition:all .2s}
 .scanbtn:active{transform:scale(.98)}
 .scanbtn .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--cyan),var(--purple));flex:none}
 .scanbtn b{display:block;font-size:14px;white-space:nowrap}.scanbtn small{font-size:11.5px;color:var(--muted);white-space:nowrap}
@@ -256,9 +256,13 @@ canvas{display:block}
     <button class="k" data-j="Pengeluaran" onclick="setJenis('Pengeluaran')">🔻 Uang Keluar</button>
     <button class="m" data-j="Pemasukan" onclick="setJenis('Pemasukan')">🔺 Uang Masuk</button>
   </div>
-  <div id="scanArea" style="margin-top:12px">
-    <button class="scanbtn" onclick="document.getElementById('fileIn').click()"><div class="ic">📷</div><div style="min-width:0"><b>Scan Struk / Resi</b><small>Foto struk, total terisi otomatis</small></div></button>
-    <input type="file" id="fileIn" accept="image/*" capture="environment" hidden onchange="scanFile(this.files[0]);this.value=''">
+  <div id="scanArea" style="margin-top:12px"><div class="fl" style="margin-top:0">🧾 Scan Struk / Resi · total terisi otomatis</div>
+    <div class="two" style="margin:0">
+      <button class="scanbtn" onclick="document.getElementById('fileCam').click()"><div class="ic">📷</div><div style="min-width:0"><b>Kamera</b><small>Foto struk</small></div></button>
+      <button class="scanbtn" onclick="document.getElementById('fileGal').click()"><div class="ic">🖼️</div><div style="min-width:0"><b>Galeri</b><small>Pilih foto/resi</small></div></button>
+    </div>
+    <input type="file" id="fileCam" accept="image/*" capture="environment" hidden onchange="scanFile(this.files[0]);this.value=''">
+    <input type="file" id="fileGal" accept="image/*" hidden onchange="scanFile(this.files[0]);this.value=''">
     <div class="scanbox" id="scanBox"><img id="scanImg" alt=""><div class="laser" id="laser"></div><div class="st" id="scanSt">🔍 Membaca struk…</div></div>
   </div>
   <div class="fl">💵 Nominal</div>
