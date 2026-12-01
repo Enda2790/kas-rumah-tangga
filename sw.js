@@ -1,6 +1,6 @@
 // Service worker: simpan tampilan aplikasi supaya cepat & bisa dibuka offline.
 // Naikkan angka VERSI setiap kali file aplikasi diubah.
-const VERSI = 'kas-v5';
+const VERSI = 'kas-v6';
 const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

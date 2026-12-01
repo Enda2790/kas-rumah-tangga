@@ -135,6 +135,15 @@ canvas{display:block}
 .mbar{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;white-space:nowrap}
 .mbar div{height:9px;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .demo{cursor:pointer}
+.det-hero{text-align:center;padding:18px 12px;border-radius:20px;margin-bottom:12px;background:var(--card);border:1px solid var(--border)}
+.det-hero .ic{font-size:38px}
+.det-hero .amt2{font-size:30px;font-weight:800;margin-top:4px;white-space:nowrap}
+.det-hero .sub{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:2px;white-space:nowrap}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid var(--border);font-size:13px}
+.drow:last-child{border-bottom:none}
+.drow span{color:var(--muted);font-weight:700;white-space:nowrap}
+.drow b{text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lock{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;gap:8px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:14px;font-size:12px;font-weight:700;color:var(--muted);background:var(--card);border:1px dashed var(--border)}
 .tags{display:flex;flex-wrap:wrap;gap:7px}
 .tag{display:inline-flex;align-items:center;gap:6px;padding:7px 8px 7px 11px;border-radius:999px;background:var(--card2);border:1px solid var(--border);font-size:12.5px;font-weight:600;white-space:nowrap}
 .tag button{width:20px;height:20px;border-radius:50%;border:none;background:rgba(251,113,133,.2);color:var(--red);cursor:pointer;font-size:11px;font-weight:800}
@@ -185,6 +194,7 @@ canvas{display:block}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .audit{margin-top:14px;padding:11px 13px;border-radius:14px;background:var(--card);border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted);line-height:1.7}
 .audit b{color:var(--text)}
+#audit{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn{width:100%;padding:15px;border-radius:16px;border:none;cursor:pointer;font-size:15px;font-weight:800;color:#fff;white-space:nowrap;background:linear-gradient(135deg,var(--purple),var(--cyan));box-shadow:0 8px 24px var(--glowP);transition:transform .15s,opacity .2s;margin-top:18px}
 .btn:active{transform:scale(.97)}.btn:disabled{opacity:.6}
 .btn.ghost{background:var(--card2);color:var(--text);box-shadow:none;border:1px solid var(--border)}
@@ -273,7 +283,14 @@ canvas{display:block}
   <a class="fotolink" id="fotoLink" target="_blank" rel="noopener" style="display:none">📎 Lihat foto struk</a>
   <div class="audit" id="audit" style="display:none"></div>
   <button class="btn" id="saveBtn" onclick="saveTrx()">💾 Simpan</button>
-  <button class="btn danger" id="delBtn" onclick="delTrx()" style="display:none">🗑️ Hapus Catatan</button>
+  <div class="lock">🔒 Cek dulu, setelah disimpan tidak bisa diubah</div>
+</div></div>
+
+<!-- MODAL DETAIL (hanya lihat) -->
+<div class="mwrap" id="mDetail"><div class="sheet">
+  <div class="sh-h"><h3>🧾 Detail Catatan</h3><button class="x" onclick="closeM('mDetail')">✕</button></div>
+  <div id="detBody"></div>
+  <button class="btn ghost" onclick="closeM('mDetail')">Tutup</button>
 </div></div>
 
 <!-- MODAL TARGET -->
@@ -471,7 +488,7 @@ function drawStat(p){const cv=$('#cvStat');if(!cv||!cv.offsetParent)return;
 addEventListener('resize',()=>{if(S.view==='home')drawStat(1)});
 
 function txRow(t){const out=t.jenis==='Pengeluaran',d=new Date(t.tanggal+'T00:00');
-  return`<div class="tx" onclick="openTrx('${t.id}')"><div class="tx-ic">${katEmo(t.kategori)}</div>
+  return`<div class="tx" onclick="openDetail('${t.id}')"><div class="tx-ic">${katEmo(t.kategori)}</div>
   <div class="tx-m"><div class="tx-t nw">${esc(t.ket||t.toko||t.kategori)}${t.foto?' 📎':''}</div>
   <div class="tx-s nw">${whoTag(t.oleh)} ${esc(t.kategori)}${t.ubahOleh?' · ✏️ '+esc(t.ubahOleh):''}</div></div>
   <div class="tx-a ${out?'c-out':'c-in'}">${out?'−':'+'}${rp(t.nominal)}</div></div>`}
@@ -547,13 +564,23 @@ function go(v){S.view=v;document.querySelectorAll('.view').forEach(e=>e.classLis
 /* ================= FORM CATATAN ================= */
 function fmtInput(el){const d=el.value.replace(/\D/g,'').replace(/^0+/,'');el.value=d?(+d).toLocaleString('id-ID'):''}
 const num=el=>+el.value.replace(/\D/g,'')||0;
-function openTrx(id){const t=id?D().transaksi.find(x=>x.id===id):null;
+function openDetail(id){const t=D().transaksi.find(x=>x.id===id);if(!t)return;const out=t.jenis==='Pengeluaran',d=new Date(t.tanggal+'T00:00');
+  const rows=[['📅 Tanggal',HARI[d.getDay()]+', '+d.getDate()+' '+BULAN[d.getMonth()]+' '+d.getFullYear()],['🏷️ Kategori',katEmo(t.kategori)+' '+t.kategori],
+    ['👤 Milik',t.oleh],['📝 Catatan',t.ket||'-'],t.toko&&t.toko!==t.ket?['🏪 Toko',t.toko]:null,['✍️ Dicatat',(t.inputOleh||'-')+' · '+fmtW(t.waktuInput)],
+    t.ubahOleh?['✏️ Diubah',t.ubahOleh+' · '+fmtW(t.waktuUbah)]:null].filter(Boolean);
+  $('#detBody').innerHTML=`<div class="det-hero"><div class="ic">${katEmo(t.kategori)}</div>
+    <div class="amt2 ${out?'c-out':'c-in'}">${out?'−':'+'}${rp(t.nominal)}</div><div class="sub">${out?'🔻 Uang Keluar':'🔺 Uang Masuk'}</div></div>
+    <div class="card" style="padding:4px 14px;margin:0">${rows.map(([k,v])=>`<div class="drow"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+    ${t.foto?`<a class="fotolink" href="${esc(t.foto)}" target="_blank" rel="noopener">📎 Lihat foto struk</a>`:''}
+    <div class="lock">🔒 Catatan tersimpan tidak bisa diubah</div>`;
+  openM('mDetail')}
+function openTrx(){const t=null;
   F=t?{...t}:{jenis:'Pengeluaran',kategori:'',oleh:D().user.nama,tanggal:todayStr(),ket:'',toko:'',foto:'',nominal:0};F._newFoto=false;
   $('#trxTitle').textContent=t?'✏️ Ubah Catatan':'➕ Catatan Baru';
   $('#fNom').value=F.nominal?F.nominal.toLocaleString('id-ID'):'';$('#fTgl').value=F.tanggal;$('#fKet').value=F.ket;
-  $('#delBtn').style.display=t?'block':'none';$('#scanBox').style.display='none';
+  $('#scanBox').style.display='none';
   const au=$('#audit');au.style.display='block';
-  if(!t)au.innerHTML=`👤 Akan tercatat atas nama <b>${esc(D().user.nama)}</b>, sesuai akun yang login di HP ini`;
+  if(!t)au.innerHTML=`👤 Tercatat atas nama <b>${esc(D().user.nama)}</b> (akun login)`;
   else au.innerHTML=`👤 Pemilik catatan: <b>${esc(t.oleh)}</b><br>`+`✍️ Dicatat <b>${esc(t.inputOleh||'-')}</b> · ${fmtW(t.waktuInput)}`+(t.ubahOleh?`<br>✏️ Terakhir diubah <b>${esc(t.ubahOleh)}</b> · ${fmtW(t.waktuUbah)}`:'<br>✏️ Belum pernah diubah')+`<br>💾 Kalau disimpan, tercatat diubah oleh <b>${esc(D().user.nama)}</b>`;
   setJenis(F.jenis,true);setFoto(F.foto);openM('mTrx')}
 function setFoto(url){F.foto=url||'';const a=$('#fotoLink');a.style.display=url?'inline-flex':'none';a.href=url||'#'}
@@ -569,10 +596,8 @@ async function saveTrx(){
   if(!t.nominal)return toast('💵 Isi nominalnya dulu ya');if(!t.kategori)return toast('🏷️ Pilih kategori dulu');
 if(!t.tanggal)return toast('📅 Isi tanggal dulu');
   const b=$('#saveBtn');busy(b,true);
-  try{S.data=await api('simpanTransaksi',t);F._newFoto=false;closeM('mTrx');renderAll();toast(t.id?'✅ Perubahan disimpan':'✅ Catatan tersimpan')}
+  try{S.data=await api('simpanTransaksi',t);F._newFoto=false;closeM('mTrx');renderAll();toast('✅ Catatan tersimpan')}
   catch(e){toast('❌ '+e.message)}finally{busy(b,false,'💾 Simpan')}}
-async function delTrx(){if(!await confirmBox('🗑️ Hapus catatan?','Catatan <b>'+esc(F.ket||F.toko||F.kategori)+'</b> sebesar <b>'+rp(F.nominal)+'</b> akan dihapus dari spreadsheet.'))return;
-  try{S.data=await api('hapusTransaksi',F.id);closeM('mTrx');renderAll();toast('🗑️ Catatan dihapus')}catch(e){toast('❌ '+e.message)}}
 
 /* ---- scan struk ---- */
 function compress(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const img=new Image();img.onerror=rej;img.onload=()=>{

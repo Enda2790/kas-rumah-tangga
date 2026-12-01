@@ -110,7 +110,6 @@ function route_(req) {
   switch (req.fn) {
     case 'getData': return getData_(u);
     case 'simpanTransaksi': return simpanTransaksi_(u, a[0]);
-    case 'hapusTransaksi': return hapusTransaksi_(u, a[0]);
     case 'simpanKategori': return simpanKategori_(u, a[0]);
     case 'simpanTarget': return simpanTarget_(u, a[0]);
     case 'hapusTarget': return hapusTarget_(u, a[0]);
@@ -230,6 +229,7 @@ function simpanTransaksi_(a, t) {
   const nominal = Math.round(Number(t.nominal));
   if (!(nominal > 0)) throw new Error('Nominal harus lebih dari 0');
   if (!t.kategori) throw new Error('Pilih kategori');
+  if (t.id) throw new Error('Catatan yang sudah tersimpan tidak bisa diubah');
   const now = new Date();
   kunci_(function () {
     const sh = sheet_(SH.TRX);
