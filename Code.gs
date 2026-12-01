@@ -7,7 +7,7 @@
 
 const APP_NAME = 'Kas Rumah Tangga';
 // ⬇️ Tempel Client ID dari Google Cloud (lihat panduan) di antara tanda kutip
-const CLIENT_ID = 'TEMPEL_CLIENT_ID_DI_SINI.apps.googleusercontent.com';
+const CLIENT_ID = '177653307540-bm122lkuhhmq7digfhjj6kcsc2rcb4sd.apps.googleusercontent.com';
 const SESI_HARI = 180; // login bertahan 180 hari per HP
 
 const SH = { TRX: 'Transaksi', KAT: 'Kategori', TGT: 'Target', USR: 'Pengguna' };
