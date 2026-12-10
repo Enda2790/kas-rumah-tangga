@@ -836,7 +836,7 @@ function HOME6(){const c=homeCtx(),bln=BULAN[c.td.getMonth()];
     <div class="t6 b" onclick="go('target')"><span class="o6">${ic('target','s')}</span><b>Target Tabungan</b></div>
     <div class="t6 b" onclick="go('atur')"><span class="o6">${ic('grid','s')}</span><b>Semua Menu</b></div>
   </div>
-  ${tg?`<div class="ban6"><div><b class="nw">Target ${esc(tg.nama)}</b><p>Terkumpul ${Math.floor(tg.target?tg.terkumpul/tg.target*100:0)}%<br>dari ${rpS(tg.target)}</p><button onclick="go('target')">Lihat target</button></div>${COIN6}</div>`:''}
+  ${tg?`<div class="ban6"><div><b class="nw">Target ${esc(tg.nama)}</b><p>Terkumpul ${Math.floor(tg.target?tg.terkumpul/tg.target*100:0)}%<br>dari ${rpS(tg.target)}</p><button onclick="go('target')">Lihat target</button></div></div>`:''}
   </div>`}
 const COIN6=`<svg class="coin6" viewBox="0 0 130 110" aria-hidden="true"><defs><linearGradient id="cg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe082"/><stop offset="1" stop-color="#f5a623"/></linearGradient><linearGradient id="gb6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#2546c9"/></linearGradient></defs>
 <rect x="58" y="52" width="58" height="50" rx="6" fill="url(#gb6)"/><rect x="54" y="42" width="66" height="16" rx="5" fill="#3d6bff"/><rect x="82" y="42" width="10" height="60" fill="#ffcf4d"/><path d="M87 42c-8-14-24-12-18 0M87 42c8-14 24-12 18 0" fill="none" stroke="#ffcf4d" stroke-width="5" stroke-linecap="round"/>
